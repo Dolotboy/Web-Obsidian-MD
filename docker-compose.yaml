@@ -1,0 +1,27 @@
+services:
+  obsidian:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        OBSIDIAN_VERSION: "1.9.10"   # version par défaut à l'image
+    image: obsidian-remote:1.9.10
+    container_name: obsidian-remote
+    restart: unless-stopped
+
+    # KasmVNC dans cette base écoute sur 3000
+    ports:
+      - "3000:3000"
+
+    environment:
+      - TZ=America/Toronto
+      # ==> pour mettre à jour sans rebuild, change ici et redémarre:
+      - OBSIDIAN_VERSION=1.9.10
+      - TITLE=Obsidian v1.9.10
+      # - PUID=1000
+      # - PGID=1000
+
+    volumes:
+      # Windows: utilise des chemins sans backslash
+      - "./config:/config"
+      - "./vaults:/vaults"
